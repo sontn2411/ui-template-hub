@@ -1,5 +1,9 @@
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
-import NavigationBarsV2Demo from "@/showcase/ui/navigationBarsv2/demo";
+
+const NavigationBarsV2Demo = dynamic(
+  () => import("@/showcase/ui/navigationBarsv2/demo")
+);
 
 export interface UiShowcaseItem {
   slug: string;

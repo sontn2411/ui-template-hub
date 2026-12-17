@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Check, Code2, Copy, X } from "lucide-react";
 
@@ -56,16 +56,27 @@ export default function DemoSettingsPanel({
   htmlCode,
 }: DemoSettingsPanelProps) {
   const [open, setOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [tab, setTab] = useState<CodeTab>("react");
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const activeCode = useMemo(
     () => (tab === "html" ? htmlCode : reactCode).replace(/\r\n/g, "\n"),
     [tab, htmlCode, reactCode]
   );
   const lineCount = useMemo(() => activeCode.split("\n").length, [activeCode]);
-  const highlighted = useMemo(() => highlightCode(activeCode), [activeCode]);
+  const highlighted = useMemo(
+    () => (hasOpened ? highlightCode(activeCode) : null),
+    [hasOpened, activeCode]
+  );
   const fileName = tab === "html" ? "index.html" : "demo.tsx";
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -79,7 +90,8 @@ export default function DemoSettingsPanel({
   async function handleCopy() {
     await navigator.clipboard.writeText(activeCode);
     setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 1500);
   }
 
   return (
@@ -108,7 +120,10 @@ export default function DemoSettingsPanel({
         <div className="absolute top-1/2 left-full flex -translate-y-1/2 flex-col items-stretch gap-1.5">
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              setHasOpened(true);
+              setOpen((v) => !v);
+            }}
             aria-expanded={open}
             aria-label={open ? "Close source code" : "View source code"}
             className="inline-flex items-center gap-2 rounded-l-none rounded-r-lg border border-l-0 border-slate-900/12 bg-white/90 px-3 py-2.5 text-xs font-medium text-slate-900 shadow-lg backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:border-white/15 dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:bg-zinc-900"

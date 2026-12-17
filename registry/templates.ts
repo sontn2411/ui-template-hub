@@ -1,5 +1,9 @@
+import dynamic from "next/dynamic";
 import { createElement, type ComponentType } from "react";
-import { LampLoginDemo } from "@/showcase/templates/login/lamp/demo";
+
+const LampLoginDemo = dynamic(
+  () => import("@/showcase/templates/login/lamp/demo")
+);
 
 export interface TemplateVariantItem {
   slug: string;

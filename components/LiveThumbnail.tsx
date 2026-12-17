@@ -17,7 +17,10 @@ export default function LiveThumbnail({
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const update = () => setScale(el.clientWidth / canvasWidth);
+    const update = () => {
+      const next = el.clientWidth / canvasWidth;
+      setScale((prev) => (Math.abs(prev - next) < 0.001 ? prev : next));
+    };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
