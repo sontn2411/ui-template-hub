@@ -23,16 +23,14 @@ export default function ShowcaseModalGrid({ codeMap }: ShowcaseModalGridProps) {
       ...UI_SHOWCASE_ITEMS.map((item) => ({
         key: `ui:${item.slug}`,
         title: item.title,
-        description: item.description,
         badge: null as string | null,
         canvasWidth: item.canvasWidth ?? 780,
-        Preview: item.Component,
+        Preview: item.Thumbnail ?? item.Component,
         Component: item.Component,
       })),
       ...TEMPLATE_SHOWCASE_ITEMS.map((item) => ({
         key: `tpl:${item.slug}:${item.variant}`,
         title: `Login · ${item.title}`,
-        description: item.description,
         badge: "Template" as string | null,
         canvasWidth: 1120,
         Preview: item.Thumbnail ?? item.Component,
@@ -91,9 +89,6 @@ export default function ShowcaseModalGrid({ codeMap }: ShowcaseModalGridProps) {
                   {card.title}
                 </button>
               </h2>
-              <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">
-                {card.description}
-              </p>
             </div>
 
             <div className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-zinc-400">

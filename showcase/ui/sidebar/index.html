@@ -1,0 +1,184 @@
+<div class="sb-stage">
+  <aside id="sb-aside" class="sb-container collapsed" aria-label="Main Navigation">
+    <div class="sb-traffic-lights" aria-hidden="true">
+      <span class="sb-dot sb-dot-red"></span>
+      <span class="sb-dot sb-dot-yellow"></span>
+      <span class="sb-dot sb-dot-green"></span>
+    </div>
+
+    <div class="sb-brand-wrapper">
+      <div id="sb-brand-text" class="sb-brand-logo">S</div>
+      <button id="sb-toggle" type="button" class="sb-expand-btn" aria-label="Expand sidebar" aria-expanded="false">
+        <svg id="sb-chevron" viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="sb-divider"></div>
+
+    <div class="sb-profile-section">
+      <div class="sb-profile-card" title="Dorian">
+        <div class="sb-avatar-wrapper">D</div>
+        <div class="sb-profile-details">
+          <div class="sb-profile-name">Dorian</div>
+          <div class="sb-profile-switch">Switch account</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-divider"></div>
+
+    <div id="sb-sections" class="sb-sections"></div>
+  </aside>
+</div>
+
+<style>
+  .sb-stage {
+    display: flex; justify-content: center; align-items: center; width: 100%; min-height: 100vh;
+    background: #121316; padding: 24px 16px; box-sizing: border-box; font-family: system-ui, sans-serif;
+  }
+  .sb-container {
+    position: relative; width: 74px; padding: 16px 0 20px; border-radius: 28px; box-sizing: border-box; user-select: none;
+    background: linear-gradient(180deg, rgba(90,93,102,0.38), rgba(32,34,40,0.42) 65%, rgba(20,22,26,0.52));
+    backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: 0 30px 60px -10px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.5);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .sb-traffic-lights { width: 100%; height: 14px; display: flex; gap: 5.5px; align-items: center; padding-left: 21px; margin-bottom: 10px; box-sizing: border-box; }
+  .sb-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .sb-dot-red { background: #ff5f56; } .sb-dot-yellow { background: #ffbd2e; } .sb-dot-green { background: #27c93f; }
+  .sb-brand-wrapper { position: relative; width: 100%; height: 30px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; padding: 0 18px; box-sizing: border-box; }
+  .sb-container.expanded .sb-brand-wrapper { justify-content: flex-start; }
+  .sb-brand-logo { font-size: 22px; font-weight: 800; color: #fff; white-space: nowrap; }
+  .sb-expand-btn {
+    position: absolute; right: -9px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; border: 1px solid rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;
+  }
+  .sb-divider { width: 46px; height: 1px; margin: 8px 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65) 50%, transparent); }
+  .sb-profile-section { width: 100%; height: 44px; display: flex; align-items: center; }
+  .sb-profile-card { width: 100%; display: flex; align-items: center; padding: 0 17px; box-sizing: border-box; }
+  .sb-avatar-wrapper { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #e50914, #6d28d9); color: #fff; font-weight: 700; flex-shrink: 0; }
+  .sb-profile-details { display: none; flex-direction: column; margin-left: 12px; color: #fff; }
+  .sb-container.expanded .sb-profile-details { display: flex; }
+  .sb-profile-name { font-size: 13.5px; font-weight: 600; }
+  .sb-profile-switch { font-size: 9.5px; color: rgba(255,255,255,0.6); }
+  .sb-sections { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .sb-section { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .sb-section-title { width: 100%; height: 16px; display: flex; align-items: center; justify-content: center; font-size: 8.5px; font-weight: 700; color: rgba(255,255,255,0.65); letter-spacing: 0.9px; margin-bottom: 4px; box-sizing: border-box; }
+  .sb-container.expanded .sb-section-title { justify-content: flex-start; padding-left: 20px; }
+  .sb-nav-item {
+    position: relative; width: 100%; height: 38px; display: flex; align-items: center; padding: 0 17px;
+    background: transparent; border: none; cursor: pointer; color: rgba(255,255,255,0.7); box-sizing: border-box;
+  }
+  .sb-nav-item:hover { color: #fff; }
+  .sb-nav-item.active { background: #e50914; color: #fff; }
+  .sb-icon-slot { width: 40px; height: 38px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sb-nav-label { display: none; margin-left: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .sb-container.expanded .sb-nav-label { display: inline; }
+  .sb-badge { display: none; margin-left: auto; width: 16px; height: 16px; border-radius: 50%; background: #e50914; color: #fff; font-size: 9.5px; font-weight: 700; align-items: center; justify-content: center; }
+  .sb-container.expanded .sb-badge { display: flex; }
+</style>
+
+<script type="module">
+  import { animate } from "https://cdn.jsdelivr.net/npm/motion@latest/+esm";
+
+  const SECTIONS = [
+    {
+      title: "MENU",
+      items: [
+        { id: "home", label: "Home", icon: '<path d="M3 10.5 12 3l9 7.5V20H4z"/>' },
+        { id: "play", label: "Continue watching", icon: '<polygon points="7,4 20,12 7,20"/>' },
+        { id: "plus", label: "My List", badge: "7", icon: '<path d="M12 5v14M5 12h14"/>' },
+        { id: "tv", label: "Series", icon: '<rect x="3" y="6" width="18" height="13" rx="2"/>' },
+        { id: "movies", label: "Movies", icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>' },
+        { id: "games", label: "Games", icon: '<rect x="2" y="7" width="20" height="10" rx="5"/>' },
+      ],
+    },
+    {
+      title: "DISCOVERY",
+      items: [
+        { id: "discovery", label: "Releases", icon: '<rect x="8" y="3" width="13" height="13" rx="2"/><rect x="3" y="8" width="13" height="13" rx="2"/>' },
+        { id: "favorites", label: "Popular", icon: '<polygon points="12,2 15,9 22,9 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9 9,9"/>' },
+      ],
+    },
+    {
+      title: "GENERAL",
+      items: [
+        { id: "settings", label: "Settings", icon: '<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8"/>' },
+        { id: "logout", label: "Log out", icon: '<path d="M15 3h4v18h-4M10 17l-5-5 5-5M5 12h10"/>' },
+      ],
+    },
+  ];
+
+  const aside = document.getElementById("sb-aside");
+  const toggleBtn = document.getElementById("sb-toggle");
+  const brandText = document.getElementById("sb-brand-text");
+  const chevron = document.getElementById("sb-chevron");
+  const sectionsEl = document.getElementById("sb-sections");
+
+  let expanded = false;
+  let activeId = "home";
+  const allIconWrappers = [];
+
+  const updateDock = (hovered) => {
+    allIconWrappers.forEach((el, idx) => {
+      const dist = hovered === null ? 99 : Math.abs(hovered - idx);
+      const scale = dist === 0 ? 1.25 : dist === 1 ? 1.12 : dist === 2 ? 1.04 : 1;
+      animate(el, { scale }, { type: "spring", stiffness: 420, damping: 24 });
+    });
+  };
+
+  let itemIdx = 0;
+  SECTIONS.forEach((sec, sIdx) => {
+    const secDiv = document.createElement("div");
+    secDiv.className = "sb-section";
+    secDiv.innerHTML = `<span class="sb-section-title">${sec.title}</span>`;
+
+    sec.items.forEach((item) => {
+      const currentIndex = itemIdx++;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `sb-nav-item ${item.id === activeId ? "active" : ""}`;
+      btn.innerHTML = `
+        <div class="sb-icon-slot">
+          <div class="sb-icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg></div>
+        </div>
+        <span class="sb-nav-label">${item.label}</span>
+        ${item.badge ? `<span class="sb-badge">${item.badge}</span>` : ""}
+      `;
+      const wrap = btn.querySelector(".sb-icon-wrap");
+      allIconWrappers.push(wrap);
+
+      btn.addEventListener("mouseenter", () => updateDock(currentIndex));
+      btn.addEventListener("click", () => {
+        activeId = item.id;
+        sectionsEl.querySelectorAll(".sb-nav-item").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+      });
+      secDiv.appendChild(btn);
+    });
+
+    sectionsEl.appendChild(secDiv);
+    if (sIdx < SECTIONS.length - 1) {
+      const div = document.createElement("div");
+      div.className = "sb-divider";
+      sectionsEl.appendChild(div);
+    }
+  });
+
+  aside.addEventListener("mouseleave", () => updateDock(null));
+
+  toggleBtn.addEventListener("click", () => {
+    expanded = !expanded;
+    aside.classList.toggle("expanded", expanded);
+    aside.classList.toggle("collapsed", !expanded);
+    toggleBtn.setAttribute("aria-expanded", String(expanded));
+    brandText.textContent = expanded ? "SideBar UI" : "S";
+    chevron.innerHTML = expanded ? '<polyline points="15 18 9 12 15 6" />' : '<polyline points="9 18 15 12 9 6" />';
+    animate(aside, { width: expanded ? 240 : 74 }, { type: "spring", stiffness: 380, damping: 32 });
+    aside.querySelectorAll(".sb-divider").forEach((d) => {
+      animate(d, { width: expanded ? 200 : 46 }, { type: "spring", stiffness: 380, damping: 32 });
+    });
+  });
+</script>

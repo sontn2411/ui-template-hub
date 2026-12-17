@@ -9,7 +9,6 @@ export interface TemplateVariantItem {
   slug: string;
   variant: string;
   title: string;
-  description: string;
   Component: ComponentType;
   Thumbnail?: ComponentType;
 }
@@ -23,7 +22,6 @@ export const TEMPLATE_SHOWCASE_ITEMS: TemplateVariantItem[] = [
     slug: "login",
     variant: "lamp",
     title: "Lamp",
-    description: "Interactive pull-string lamp room revealing a glass login card",
     Component: LampLoginDemo,
     Thumbnail: LampThumbnail,
   },

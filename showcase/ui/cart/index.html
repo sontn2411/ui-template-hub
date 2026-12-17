@@ -1,0 +1,278 @@
+<div class="cart-stage">
+  <div class="cart-container">
+    <h1 class="section-title">Popular Products</h1>
+    <div id="cart-products" class="products-grid"></div>
+
+    <button id="cart-bag-btn" type="button" class="floating-bag" aria-label="Open cart bag">
+      <svg id="cart-bag-svg" width="110" height="137.5" viewBox="-20 -40 240 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="110" cy="250" rx="90" ry="18" fill="rgba(0,0,0,0.15)" style="filter: blur(6px)" />
+        <g id="bag-handle-back">
+          <path d="M 52 79 C 47 44, 39 4, 65 4 C 85 4, 79 39, 77 69" fill="none" stroke="#2a2a2a" stroke-width="6" stroke-linecap="round" />
+          <path d="M 52 79 C 47 44, 39 4, 65 4 C 85 4, 79 39, 77 69" fill="none" stroke="#d4c4a0" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round" />
+        </g>
+        <polygon id="bag-back-top" points="38,91 58,95 192,68 172,64" fill="#d4c4a0" stroke="#2a2a2a" stroke-width="4.5" stroke-linejoin="round" />
+        <polygon id="bag-inner-shadow" points="105,77.5 125,81.5 192,68 172,64" fill="rgba(0,0,0,0.08)" />
+        <g id="bag-receipt" transform="translate(50, 81)">
+          <g transform="rotate(-12)">
+            <path d="M 0 0 L 26 0 L 26 40 L 23 37 L 20 40 L 17 37 L 14 40 L 11 37 L 8 40 L 5 37 L 2 40 Z" fill="#ffffff" stroke="#2a2a2a" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="6" y1="8" x2="20" y2="8" stroke="#2a2a2a" stroke-width="2" stroke-linecap="round" />
+            <line x1="6" y1="16" x2="15" y2="16" stroke="#2a2a2a" stroke-width="2" stroke-linecap="round" />
+            <line x1="6" y1="24" x2="20" y2="24" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3" />
+          </g>
+        </g>
+        <foreignObject x="-20" y="-40" width="220" height="280">
+          <div id="bag-items-preview" style="position: relative; width: 100%; height: 100%;"></div>
+        </foreignObject>
+        <polygon id="bag-side-fold" points="38,91 58,95 62,232 5,217" fill="#e8d5b4" stroke="#2a2a2a" stroke-width="4.5" stroke-linejoin="round" />
+        <polygon id="bag-side-stripe" points="45,92.4 51,93.6 42.05,226.75 24.95,222.25" fill="#10b981" stroke="#2a2a2a" stroke-width="3.5" stroke-linejoin="round" />
+        <polygon points="58,95 192,68 198,208 62,232" fill="#f5e6ca" stroke="#2a2a2a" stroke-width="4.5" stroke-linejoin="round" />
+        <line x1="62" y1="99" x2="66" y2="228" stroke="#ffffff" stroke-width="3" opacity="0.6" stroke-linecap="round" />
+        <polygon points="110,84.5 140,78.5 145,217 115,223" fill="#10b981" stroke="#2a2a2a" stroke-width="3.5" stroke-linejoin="round" />
+        <g transform="translate(133, 105) rotate(88)">
+          <text fill="#ffffff" font-size="13" font-weight="900" font-family="system-ui, sans-serif" letter-spacing="2.5" opacity="0.9">10 MIN</text>
+        </g>
+        <line x1="58" y1="106" x2="192" y2="80" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round" />
+        <line id="bag-top-lip" x1="38" y1="102" x2="58" y2="106" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round" />
+        <circle cx="127" cy="150" r="22" fill="#ffffff" stroke="#2a2a2a" stroke-width="3.5" />
+        <path d="M 130 135 L 118 152 L 127 152 L 125 165 L 137 147 L 128 147 Z" fill="#f59e0b" stroke="#2a2a2a" stroke-width="2.5" stroke-linejoin="round" />
+        <g transform="translate(162, 185) rotate(-10)">
+          <rect x="0" y="0" width="22" height="26" fill="#ffffff" stroke="#2a2a2a" stroke-width="2.5" rx="2" />
+          <line x1="5" y1="5" x2="5" y2="21" stroke="#2a2a2a" stroke-width="2" stroke-linecap="round" />
+          <line x1="10" y1="5" x2="10" y2="21" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round" />
+          <line x1="16" y1="5" x2="16" y2="21" stroke="#2a2a2a" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+        <path d="M 120 78 C 115 40, 108 -10, 138 -10 C 162 -10, 155 40, 150 72" fill="none" stroke="#2a2a2a" stroke-width="6" stroke-linecap="round" />
+        <path d="M 120 78 C 115 40, 108 -10, 138 -10 C 162 -10, 155 40, 150 72" fill="none" stroke="#f5e6ca" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round" />
+        <circle cx="120" cy="78" r="4.5" fill="#2a2a2a" />
+        <circle cx="150" cy="72" r="4.5" fill="#2a2a2a" />
+      </svg>
+      <span class="bag-label">Bag</span>
+      <div id="cart-badge" class="bag-badge" hidden>0</div>
+    </button>
+  </div>
+
+  <div id="cart-page" class="cart-page" hidden>
+    <div class="cart-header">
+      <button id="cart-back-btn" type="button" class="back-btn" aria-label="Back to products">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      </button>
+      <h1 class="cart-title">Your Cart</h1>
+    </div>
+    <div id="cart-content" class="cart-content"></div>
+    <div id="cart-footer" class="cart-footer" hidden>
+      <div class="cart-footer-inner">
+        <div class="cart-total-row">
+          <span>Total to pay</span>
+          <span id="cart-total" class="total-amount">₹0</span>
+        </div>
+        <button id="cart-checkout-btn" type="button" class="checkout-btn">
+          <span>Complete to Checkout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cart-stage {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f5f5f7;
+    color: #1a1a2e;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .cart-stage *, .cart-stage *::before, .cart-stage *::after { box-sizing: border-box; }
+  .cart-container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .section-title { font-size: 1.6rem; font-weight: 800; margin: 0 0 1.5rem; }
+  .products-grid { display: grid; grid-template-columns: repeat(2, 180px); gap: 0.75rem; }
+  .product-card {
+    background: #fff; border: 1px solid #e8e8e8; border-radius: 10px;
+    padding: 0.5rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .image-container { width: 100%; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; background: #fafafa; }
+  .product-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .delivery-badge {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem;
+    font-weight: 600; color: #555; background: #f0f0f0; padding: 3px 8px;
+    border-radius: 6px; width: fit-content;
+  }
+  .product-title { font-size: 0.72rem; font-weight: 600; margin: 0; line-height: 1.25; }
+  .product-weight { font-size: 0.65rem; color: #888; }
+  .product-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 0.25rem; }
+  .product-price { font-size: 0.8rem; font-weight: 700; }
+  .add-btn {
+    background: #fff; color: #0d9e4f; border: 1.5px solid #0d9e4f;
+    padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+  }
+  .floating-bag {
+    position: fixed; top: 50%; left: 68%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; cursor: pointer;
+    background: none; border: none; padding: 0; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15));
+  }
+  .bag-label { font-size: 1.1rem; font-weight: 600; letter-spacing: 1px; margin-top: 2px; margin-left: 20px; }
+  .bag-badge {
+    position: absolute; top: 8px; right: -2px; background: #e74c3c; color: #fff;
+    font-size: 0.7rem; font-weight: 800; width: 24px; height: 24px; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .flying-item {
+    position: fixed; top: 0; left: 0; z-index: 50; border-radius: 12px;
+    object-fit: cover; pointer-events: none; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  }
+  .cart-page {
+    position: fixed; inset: 0; background: #f8f9fa; z-index: 55;
+    display: flex; flex-direction: column;
+  }
+  .cart-header { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; background: #fff; border-bottom: 1px solid #e8e8e8; }
+  .back-btn { background: none; border: none; cursor: pointer; display: flex; color: #1a1a2e; }
+  .cart-title { font-size: 1.4rem; font-weight: 800; margin: 0; }
+  .cart-content { flex: 1; overflow-y: auto; padding: 1.5rem; }
+  .empty-cart { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #888; }
+  .empty-cart h2 { color: #1a1a2e; margin: 0 0 0.5rem; }
+  .cart-items-list { display: flex; flex-direction: column; gap: 1rem; max-width: 720px; margin: 0 auto; }
+  .cart-item-row { display: flex; gap: 1rem; background: #fff; padding: 1rem; border-radius: 12px; border: 1px solid #e8e8e8; }
+  .cart-item-image { width: 60px; height: 60px; border-radius: 8px; overflow: hidden; }
+  .cart-item-image img { width: 100%; height: 100%; object-fit: cover; }
+  .cart-item-details { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .cart-item-name { font-size: 0.95rem; font-weight: 700; margin: 0; }
+  .cart-item-weight { font-size: 0.8rem; color: #888; }
+  .cart-item-price-qty { display: flex; justify-content: space-between; margin-top: 4px; }
+  .cart-item-price { font-weight: 800; color: #0d9e4f; }
+  .cart-item-qty { background: #f0f0f0; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; }
+  .cart-footer { background: #fff; padding: 1.5rem; border-top: 1px solid #e8e8e8; }
+  .cart-footer-inner { max-width: 720px; margin: 0 auto; }
+  .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 600; color: #555; }
+  .total-amount { font-size: 1.4rem; font-weight: 900; color: #1a1a2e; }
+  .checkout-btn {
+    width: 100%; background: #0d9e4f; color: #fff; border: none; padding: 1rem;
+    border-radius: 12px; font-size: 1.1rem; font-weight: 800; cursor: pointer;
+  }
+</style>
+
+<script type="module">
+  import { animate } from "https://cdn.jsdelivr.net/npm/motion@latest/+esm";
+
+  const PRODUCTS = [
+    { id: 1, name: "Tropicana Orange Juice", weight: "1 L", price: 120, time: "8 MINS", image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&q=80&w=600" },
+    { id: 2, name: "Real Mixed Fruit Juice", weight: "1 L", price: 99, time: "8 MINS", image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=600" },
+  ];
+
+  const grid = document.getElementById("cart-products");
+  const bagBtn = document.getElementById("cart-bag-btn");
+  const badge = document.getElementById("cart-badge");
+  const bagPreview = document.getElementById("bag-items-preview");
+  const cartPage = document.getElementById("cart-page");
+  const cartContent = document.getElementById("cart-content");
+  const cartFooter = document.getElementById("cart-footer");
+  const cartTotal = document.getElementById("cart-total");
+
+  const cart = [];
+  const imgRefs = new Map();
+
+  function updateBagVisual(openBoost = 0) {
+    const effectiveOpen = Math.min(cart.length + openBoost, 6);
+    const sx = effectiveOpen * 8;
+    const sy = effectiveOpen * 6;
+    const btlX = 38 - sx;
+    const btlY = 91 - sy;
+    const btrX = 172 - sx;
+    const btrY = 64 - sy;
+
+    document.getElementById("bag-handle-back").setAttribute("transform", `translate(${-sx}, ${-sy})`);
+    document.getElementById("bag-back-top").setAttribute("points", `${btlX},${btlY} 58,95 192,68 ${btrX},${btrY}`);
+    document.getElementById("bag-side-fold").setAttribute("points", `${btlX},${btlY} 58,95 62,232 5,217`);
+    document.getElementById("bag-receipt").setAttribute("transform", `translate(${btlX + 12}, ${btlY - 10})`);
+    document.getElementById("bag-top-lip").setAttribute("x1", btlX);
+    document.getElementById("bag-top-lip").setAttribute("y1", btlY + 11);
+
+    badge.hidden = cart.length === 0;
+    badge.textContent = String(cart.length);
+
+    bagPreview.innerHTML = "";
+    cart.slice(-3).forEach((item, index) => {
+      const col = index % 3;
+      const rotate = index % 3 === 0 ? -5 : index % 3 === 1 ? 4 : -2;
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.style.cssText = `position:absolute;top:${btlY + 45 - col * 5}px;left:${95 + col * 40}px;margin:-32px 0 0 -32px;width:65px;height:65px;object-fit:cover;border-radius:6px;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,0.2);transform:rotate(${rotate}deg);`;
+      bagPreview.appendChild(img);
+    });
+  }
+
+  PRODUCTS.forEach((product) => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <div class="image-container"><img class="product-image" src="${product.image}" alt="${product.name}" /></div>
+      <div class="delivery-badge">⚡ ${product.time}</div>
+      <h2 class="product-title">${product.name}</h2>
+      <span class="product-weight">${product.weight}</span>
+      <div class="product-bottom">
+        <span class="product-price">₹${product.price}</span>
+        <button type="button" class="add-btn">ADD</button>
+      </div>
+    `;
+    const imgEl = card.querySelector("img");
+    imgRefs.set(product.id, imgEl);
+    card.querySelector(".add-btn").addEventListener("click", async () => {
+      const imgRect = imgEl.getBoundingClientRect();
+      const bagRect = bagBtn.getBoundingClientRect();
+      imgEl.style.opacity = "0";
+      const flyer = document.createElement("img");
+      flyer.src = product.image;
+      flyer.className = "flying-item";
+      flyer.style.width = `${imgRect.width}px`;
+      flyer.style.height = `${imgRect.height}px`;
+      document.body.appendChild(flyer);
+      setTimeout(() => updateBagVisual(1), 650);
+      await animate(flyer, {
+        x: [imgRect.left, bagRect.left + bagRect.width / 2 - 19],
+        y: [imgRect.top, imgRect.top - 80, bagRect.top + bagRect.height / 2 - 19],
+        width: [`${imgRect.width}px`, "38px"],
+        height: [`${imgRect.height}px`, "38px"],
+        opacity: [1, 1, 0.9, 0],
+      }, { duration: 0.9 }).finished;
+      flyer.remove();
+      cart.push(product);
+      updateBagVisual(0);
+      imgEl.style.opacity = "1";
+    });
+    grid.appendChild(card);
+  });
+
+  function renderCart() {
+    const grouped = Object.values(cart.reduce((acc, p) => {
+      acc[p.id] = acc[p.id] ? { ...acc[p.id], qty: acc[p.id].qty + 1 } : { ...p, qty: 1 };
+      return acc;
+    }, {}));
+    if (grouped.length === 0) {
+      cartContent.innerHTML = `<div class="empty-cart"><h2>Your bag is empty!</h2><p>Add some fresh items to get started.</p></div>`;
+      cartFooter.hidden = true;
+      return;
+    }
+    cartFooter.hidden = false;
+    cartTotal.textContent = `₹${grouped.reduce((sum, i) => sum + i.price * i.qty, 0)}`;
+    cartContent.innerHTML = `<div class="cart-items-list">${grouped.map((i) => `
+      <div class="cart-item-row">
+        <div class="cart-item-image"><img src="${i.image}" alt="${i.name}" /></div>
+        <div class="cart-item-details">
+          <h3 class="cart-item-name">${i.name}</h3>
+          <span class="cart-item-weight">${i.weight}</span>
+          <div class="cart-item-price-qty">
+            <span class="cart-item-price">₹${i.price}</span>
+            <span class="cart-item-qty">x${i.qty}</span>
+          </div>
+        </div>
+      </div>`).join("")}</div>`;
+  }
+
+  bagBtn.addEventListener("click", () => { renderCart(); cartPage.hidden = false; });
+  document.getElementById("cart-back-btn").addEventListener("click", () => { cartPage.hidden = true; });
+  document.getElementById("cart-checkout-btn").addEventListener("click", () => {
+    cart.length = 0;
+    updateBagVisual(0);
+    renderCart();
+    cartPage.hidden = true;
+  });
+</script>

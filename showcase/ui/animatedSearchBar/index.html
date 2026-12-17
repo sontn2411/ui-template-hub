@@ -1,0 +1,144 @@
+<div class="asb-stage">
+  <div class="asb-container">
+    <div id="asb-bar" class="asb-bar">
+      <div id="asb-glow" class="asb-glow"></div>
+      <div id="asb-surface" class="asb-surface"></div>
+      <div class="asb-row">
+        <div id="asb-icon" class="asb-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </div>
+        <input id="asb-input" class="asb-input" type="text" placeholder="Search products... (press Enter)" />
+      </div>
+    </div>
+
+    <div id="asb-ghost" class="asb-grid" aria-hidden="true"></div>
+    <div id="asb-results"></div>
+  </div>
+</div>
+
+<style>
+  .asb-stage {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: #fbfbfd;
+    color: #1d1d1f;
+    display: flex;
+    justify-content: center;
+    padding: 96px 16px 80px;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .asb-container { position: relative; width: 100%; max-width: 1000px; display: flex; flex-direction: column; align-items: center; margin-top: 48px; }
+  .asb-bar {
+    position: relative; z-index: 40; width: 64px; height: 64px; max-width: calc(100vw - 32px);
+    border-radius: 32px; display: flex; align-items: center; overflow: hidden; cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 12px 30px rgba(0,0,0,0.06);
+  }
+  .asb-glow {
+    position: absolute; inset: -50%; opacity: 0; z-index: 0; filter: blur(12px);
+    background: conic-gradient(from 0deg, #ff7f50, #ff3366, #9933ff, #00c9ff, #ff7f50);
+    animation: asbSpin 2s linear infinite;
+  }
+  .asb-surface { position: absolute; inset: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(24px); border-radius: 32px; z-index: 1; transition: inset 0.3s ease; }
+  .asb-bar.searching .asb-surface { inset: 2px; border-radius: 30px; }
+  .asb-row { position: relative; z-index: 2; display: flex; width: min(500px, calc(100vw - 32px)); height: 100%; align-items: center; }
+  .asb-icon { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #86868b; }
+  .asb-input { border: none; background: transparent; width: 100%; height: 100%; font-size: 20px; color: #1d1d1f; padding-right: 24px; opacity: 0; outline: none; display: none; }
+  .asb-grid { position: absolute; top: 32px; width: 100%; max-width: 860px; padding-top: 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; visibility: hidden; pointer-events: none; }
+  .asb-slot { height: 320px; border-radius: 20px; }
+  .asb-card {
+    position: fixed; background: #fff; border-radius: 20px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03); display: flex; flex-direction: column;
+  }
+  .asb-card img { width: 100%; height: 230px; object-fit: cover; background: #f5f5f7; }
+  .asb-card-body { padding: 16px 20px; }
+  .asb-card-cat { font-size: 12px; font-weight: 500; color: #86868b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .asb-card-row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; }
+  @keyframes asbSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>
+
+<script type="module">
+  import { animate } from "https://cdn.jsdelivr.net/npm/motion@latest/+esm";
+
+  const PRODUCTS = [
+    { name: "Minimalist Hoodie", price: "$89", category: "Apparel", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=400&h=500" },
+    { name: "Classic White Tee", price: "$35", category: "Apparel", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=400&h=500" },
+    { name: "Canvas Sneakers", price: "$120", category: "Footwear", img: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&q=80&w=400&h=500" },
+    { name: "Wool Beanie", price: "$45", category: "Accessories", img: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&q=80&w=400&h=500" },
+    { name: "Leather Tote", price: "$195", category: "Accessories", img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=400&h=500" },
+    { name: "Denim Jacket", price: "$150", category: "Apparel", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&q=80&w=400&h=500" },
+  ];
+
+  const bar = document.getElementById("asb-bar");
+  const glow = document.getElementById("asb-glow");
+  const input = document.getElementById("asb-input");
+  const ghost = document.getElementById("asb-ghost");
+  const results = document.getElementById("asb-results");
+
+  PRODUCTS.forEach(() => {
+    const slot = document.createElement("div");
+    slot.className = "asb-slot";
+    ghost.appendChild(slot);
+  });
+
+  let expanded = false;
+  bar.addEventListener("click", () => {
+    if (expanded) return;
+    expanded = true;
+    bar.style.cursor = "default";
+    input.style.display = "block";
+    animate(bar, { width: 500 }, { type: "spring", stiffness: 150, damping: 10 });
+    animate(input, { opacity: 1, x: [20, 0] }, { delay: 0.1, duration: 0.3 });
+    input.focus();
+  });
+
+  input.addEventListener("blur", () => {
+    if (input.value === "" && results.childElementCount === 0) {
+      expanded = false;
+      bar.style.cursor = "pointer";
+      input.style.display = "none";
+      input.style.opacity = "0";
+      animate(bar, { width: 64 }, { duration: 0.3, ease: "easeOut" });
+    }
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || input.value.trim() === "") return;
+    results.innerHTML = "";
+    bar.classList.add("searching");
+    animate(glow, { opacity: 1 }, { duration: 0.4 });
+
+    setTimeout(() => {
+      bar.classList.remove("searching");
+      animate(glow, { opacity: 0 }, { duration: 0.4 });
+
+      const barRect = bar.getBoundingClientRect();
+      const cx = barRect.left + barRect.width / 2;
+      const cy = barRect.top + barRect.height / 2;
+
+      [...ghost.children].forEach((slot, i) => {
+        const p = PRODUCTS[i];
+        const r = slot.getBoundingClientRect();
+        const card = document.createElement("div");
+        card.className = "asb-card";
+        card.style.width = `${r.width}px`;
+        card.style.height = `${r.height}px`;
+        card.style.zIndex = String(35 - i);
+        card.innerHTML = `<img src="${p.img}" alt="${p.name}" /><div class="asb-card-body"><div class="asb-card-cat">${p.category}</div><div class="asb-card-row"><span>${p.name}</span><span>${p.price}</span></div></div>`;
+        results.appendChild(card);
+
+        const sx = cx - r.width / 2;
+        const sy = cy - r.height / 2;
+        animate(
+          card,
+          { left: [sx, r.left], top: [sy, sy - 180, r.top], scale: [0, 0.25, 1], opacity: [0, 1, 1], filter: ["blur(12px)", "blur(0px)"] },
+          { duration: 0.9, delay: i * 0.12, ease: "easeOut" }
+        );
+      });
+    }, 1200);
+  });
+</script>
