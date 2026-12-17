@@ -8,7 +8,7 @@ export default function ComponentDemoLayout({
   children,
 }: LayoutProps<"/components/[slug]">) {
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
+    <div className="flex min-h-screen flex-col bg-background font-sans text-foreground">
       {children}
     </div>
   );

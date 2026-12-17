@@ -1,0 +1,286 @@
+<div id="lamp-room" class="lamp-room">
+  <div id="lamp-ambient-glow" class="lamp-ambient-glow"></div>
+  <div id="lamp-fireflies" class="lamp-fireflies" aria-hidden="true"></div>
+
+  <div class="lamp-col">
+    <div class="lamp-container">
+      <div class="lamp-glow"></div>
+      <div class="lamp-head"></div>
+      <div class="lamp-light-beam"></div>
+      <div class="lamp-stem"></div>
+      <div class="lamp-base"></div>
+      <div class="lamp-desk-surface"></div>
+
+      <svg class="lamp-cord-svg" aria-hidden="true">
+        <path id="lamp-cord" d="M 0 0 L 0 80" stroke="#333" stroke-width="2" stroke-linecap="round" fill="none" />
+      </svg>
+
+      <button
+        id="lamp-handle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Pull cord to turn on lamp"
+        class="lamp-string-handle"
+      ></button>
+    </div>
+  </div>
+
+  <div class="lamp-form-col">
+    <form id="lamp-card" class="lamp-glass lamp-card">
+      <div class="lamp-card-sheen"></div>
+      <div class="lamp-card-header">
+        <h1>Welcome Back</h1>
+        <p>Enter your details to access your account</p>
+      </div>
+
+      <div class="lamp-fields">
+        <div class="lamp-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <input type="text" placeholder="Username" class="lamp-input" />
+        </div>
+
+        <div class="lamp-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <input type="email" required placeholder="Email Address" class="lamp-input" />
+        </div>
+
+        <div class="lamp-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <input type="password" required placeholder="Password" class="lamp-input" />
+        </div>
+      </div>
+
+      <button type="submit" class="lamp-signin-btn">Sign In</button>
+
+      <div class="lamp-divider">
+        <span></span><small>OR CONTINUE WITH</small><span></span>
+      </div>
+
+      <div class="lamp-oauth-row">
+        <button type="button" class="lamp-oauth-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M22.56 12.25C22.56 11.47 22.49 10.72 22.36 10H12V14.26H17.92C17.66 15.63 16.88 16.8 15.71 17.58V20.35H19.28C21.36 18.43 22.56 15.6 22.56 12.25Z" fill="#4285F4" />
+            <path d="M12 23C14.97 23 17.46 22.02 19.28 20.35L15.71 17.58C14.73 18.24 13.47 18.64 12 18.64C9.16 18.64 6.75 16.73 5.88 14.15H2.21V17C4.01 20.57 7.72 23 12 23Z" fill="#34A853" />
+            <path d="M5.88 14.15C5.66 13.49 5.53 12.77 5.53 12C5.53 11.23 5.66 10.51 5.88 9.85V7H2.21C1.47 8.47 1.05 10.17 1.05 12C1.05 13.83 1.47 15.53 2.21 17L5.88 14.15Z" fill="#FBBC05" />
+            <path d="M12 5.36C13.62 5.36 15.07 5.92 16.22 7.01L19.36 3.87C17.45 2.09 14.97 1 12 1C7.72 1 4.01 3.43 2.21 7L5.88 9.85C6.75 7.27 9.16 5.36 12 5.36Z" fill="#EA4335" />
+          </svg>
+          Google
+        </button>
+        <button type="button" class="lamp-oauth-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12C2 16.418 4.865 20.166 8.839 21.49C9.339 21.582 9.52 21.273 9.52 21.008C9.52 20.77 9.511 20.148 9.506 19.308C6.727 19.911 6.14 17.965 6.14 17.965C5.686 16.812 5.032 16.505 5.032 16.505C4.126 15.886 5.101 15.899 5.101 15.899C6.104 15.969 6.631 16.929 6.631 16.929C7.522 18.456 8.966 18.016 9.539 17.761C9.629 17.11 9.891 16.671 10.181 16.422C7.964 16.169 5.632 15.312 5.632 11.478C5.632 10.386 6.022 9.492 6.657 8.791C6.555 8.539 6.216 7.525 6.755 6.146C6.755 6.146 7.59 5.879 9.502 7.172C10.294 6.952 11.15 6.843 12 6.839C12.85 6.843 13.706 6.952 14.499 7.172C16.41 5.879 17.244 6.146 17.244 6.146C17.784 7.525 17.445 8.539 17.343 8.791C17.98 9.492 18.367 10.386 18.367 11.478C18.367 15.324 16.031 16.165 13.808 16.411C14.17 16.723 14.492 17.337 14.492 18.283C14.492 19.64 14.48 20.732 14.48 21.008C14.48 21.276 14.66 21.588 15.168 21.488C19.138 20.163 22 16.416 22 12C22 6.477 17.523 2 12 2Z" fill="white" />
+          </svg>
+          GitHub
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div id="lamp-hint" class="lamp-hint" aria-hidden="true">
+    <span>Pull the string to turn on the login form</span>
+    <div id="lamp-hint-line" class="lamp-hint-line"></div>
+  </div>
+</div>
+
+<style>
+  .lamp-room {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background-color: #050505;
+    color: #fff;
+    transition: background-color 0.8s ease;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+  }
+  .lamp-room.on { background-color: #111; }
+  .lamp-ambient-glow {
+    position: absolute;
+    top: -30%;
+    left: 0;
+    width: 1000px;
+    height: 1000px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255,220,100,0.15) 0%, rgba(255,214,0,0.05) 30%, transparent 70%);
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  .lamp-fireflies {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+    overflow: hidden;
+    opacity: 0;
+  }
+  .lamp-firefly {
+    position: absolute;
+    background-color: #ffea00;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 3px rgba(255,234,0,0.9), 0 0 20px rgba(255,179,0,0.6);
+  }
+  .lamp-col {
+    flex: 1 1 320px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 420px;
+    z-index: 5;
+  }
+  .lamp-container { position: relative; display: flex; flex-direction: column; align-items: center; transform: scale(1.1); }
+  .lamp-head { width: 140px; height: 50px; background: #151515; border-radius: 140px 140px 4px 4px; border-bottom: 2px solid #050505; box-shadow: inset 0 2px 5px rgba(255,255,255,0.1), 0 10px 20px rgba(0,0,0,0.9); z-index: 6; transition: box-shadow 0.4s ease; }
+  .lamp-room.on .lamp-head { box-shadow: inset 0 -3px 10px rgba(255,220,150,0.4), inset 0 2px 5px rgba(255,255,255,0.1); }
+  .lamp-glow { position: absolute; top: 40px; width: 90px; height: 20px; background: #fff; border-radius: 50%; box-shadow: 0 0 40px 20px rgba(255,230,150,0.9), 0 0 80px 40px rgba(255,200,100,0.6); opacity: 0; transition: opacity 0.4s; z-index: 5; pointer-events: none; }
+  .lamp-room.on .lamp-glow { opacity: 1; }
+  .lamp-light-beam { position: absolute; top: 45px; width: 500px; height: 350px; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); background: linear-gradient(to bottom, rgba(255,230,140,0.8) 0%, rgba(255,200,80,0.2) 60%, transparent 100%); opacity: 0; transition: opacity 0.4s; z-index: 3; pointer-events: none; filter: blur(8px); }
+  .lamp-room.on .lamp-light-beam { opacity: 1; }
+  .lamp-stem { width: 6px; height: 290px; background: linear-gradient(to right, #050505, #2a2a2a, #050505); z-index: 4; }
+  .lamp-base { width: 100px; height: 16px; background: #151515; border-radius: 30px 30px 4px 4px; border-bottom: 2px solid #050505; z-index: 5; }
+  .lamp-desk-surface { position: absolute; bottom: -40px; width: 550px; height: 100px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,220,120,0.25) 0%, rgba(255,180,50,0.05) 50%, transparent 70%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+  .lamp-room.on .lamp-desk-surface { opacity: 1; }
+  .lamp-cord-svg { position: absolute; top: 45px; left: 50%; margin-left: 55px; width: 2px; height: 2px; overflow: visible; z-index: 5; pointer-events: none; }
+  .lamp-string-handle { position: absolute; top: 125px; left: 50%; margin-left: 49px; width: 10px; height: 20px; border: none; border-radius: 5px; background: linear-gradient(to bottom, #ebd17a, #aa8529); box-shadow: inset 0 2px 3px rgba(255,255,255,0.5), 0 3px 5px rgba(0,0,0,0.7); cursor: grab; z-index: 6; touch-action: none; }
+  .lamp-form-col { flex: 1 1 380px; display: flex; justify-content: center; padding: 24px; z-index: 10; }
+  .lamp-glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .lamp-card { position: relative; overflow: hidden; padding: 44px; border-radius: 24px; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 22px; opacity: 0; transform: translateX(50px); filter: blur(10px); pointer-events: none; }
+  .lamp-card-sheen { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%); }
+  .lamp-card-header { text-align: center; margin-bottom: 4px; }
+  .lamp-card-header h1 { font-size: 34px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.5px; }
+  .lamp-card-header p { color: #aaa; font-size: 15px; margin: 0; }
+  .lamp-fields { display: flex; flex-direction: column; gap: 14px; }
+  .lamp-field { position: relative; }
+  .lamp-field svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .lamp-input { width: 100%; padding: 15px 16px 15px 46px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; outline: none; box-sizing: border-box; box-shadow: inset 0 2px 4px rgba(0,0,0,0.5); }
+  .lamp-signin-btn { padding: 15px; border-radius: 16px; border: none; background: #ffd600; color: #000; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+  .lamp-divider { display: flex; align-items: center; gap: 12px; color: #888; font-size: 12px; font-weight: 500; }
+  .lamp-divider span { flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+  .lamp-oauth-row { display: flex; gap: 14px; }
+  .lamp-oauth-btn { flex: 1; padding: 13px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .lamp-hint { position: absolute; top: 12%; left: 18%; transform: translateX(-50%); color: #777; font-size: 16px; font-weight: 500; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .lamp-hint-line { width: 2px; height: 36px; background: linear-gradient(to bottom, #777, transparent); }
+</style>
+
+<script type="module">
+  import { animate } from "https://cdn.jsdelivr.net/npm/motion@latest/+esm";
+
+  const room = document.getElementById("lamp-room");
+  const glow = document.getElementById("lamp-ambient-glow");
+  const fireflies = document.getElementById("lamp-fireflies");
+  const card = document.getElementById("lamp-card");
+  const hint = document.getElementById("lamp-hint");
+  const hintLine = document.getElementById("lamp-hint-line");
+  const handle = document.getElementById("lamp-handle");
+  const cord = document.getElementById("lamp-cord");
+
+  let isOn = false;
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let dx = 0;
+  let dy = 0;
+  let springControl = null;
+
+  // Create & animate firefly particles using Motion
+  for (let i = 0; i < 18; i++) {
+    const dot = document.createElement("div");
+    dot.className = "lamp-firefly";
+    const size = 3 + (i % 4);
+    dot.style.width = `${size}px`;
+    dot.style.height = `${size}px`;
+    dot.style.left = `${(i * 37 + 11) % 94 + 3}%`;
+    dot.style.top = `${(i * 53 + 17) % 88 + 6}%`;
+    fireflies.appendChild(dot);
+
+    const driftX = (i % 2 === 0 ? 1 : -1) * (20 + (i % 5) * 14);
+    const driftY = (i % 3 === 0 ? -1 : 1) * (24 + (i % 4) * 16);
+    animate(
+      dot,
+      { x: [0, driftX, -driftX * 0.6, 0], y: [0, driftY, -driftY * 0.6, 0], opacity: [0.4, 1, 0.6, 1] },
+      { duration: 12 + (i % 7) * 3, repeat: Infinity, delay: ((i * 7) % 30) / 10, ease: "easeInOut" }
+    );
+  }
+
+  animate(hintLine, { y: [0, 10, 0] }, { duration: 2, repeat: Infinity, ease: "easeInOut" });
+
+  function updateCord(x, y) {
+    handle.style.transform = `translate(${x}px, ${y}px)`;
+    cord.setAttribute("d", `M 0 0 L ${x} ${80 + y}`);
+  }
+
+  function setLampState(next) {
+    isOn = next;
+    room.classList.toggle("on", isOn);
+    handle.setAttribute("aria-pressed", String(isOn));
+
+    animate(glow, { opacity: isOn ? 1 : 0, scale: isOn ? 1.5 : 0.5 }, { duration: 0.8, ease: "easeOut" });
+    animate(fireflies, { opacity: isOn ? 1 : 0 }, { duration: 0.5 });
+    animate(hint, { opacity: isOn ? 0 : 1, y: isOn ? -20 : 0 }, { duration: 0.4 });
+    card.style.pointerEvents = isOn ? "auto" : "none";
+    animate(
+      card,
+      isOn
+        ? { opacity: 1, x: 0, filter: "blur(0px)" }
+        : { opacity: 0, x: 50, filter: "blur(10px)" },
+      { type: "spring", stiffness: 100, damping: 16, delay: isOn ? 0.2 : 0 }
+    );
+  }
+
+  handle.addEventListener("pointerdown", (e) => {
+    springControl?.stop();
+    handle.setPointerCapture(e.pointerId);
+    handle.style.cursor = "grabbing";
+    dragging = true;
+    startX = e.clientX - dx;
+    startY = e.clientY - dy;
+  });
+
+  handle.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    dx = Math.max(-36, Math.min(36, (e.clientX - startX) * 0.45));
+    dy = Math.max(-10, Math.min(84, (e.clientY - startY) * 0.7));
+    updateCord(dx, dy);
+  });
+
+  const release = () => {
+    if (!dragging) return;
+    dragging = false;
+    handle.style.cursor = "grab";
+    if (dy > 30) setLampState(!isOn);
+
+    const fromX = dx;
+    const fromY = dy;
+    springControl = animate(1, 0, {
+      type: "spring",
+      stiffness: 300,
+      damping: 8,
+      onUpdate: (t) => {
+        dx = fromX * t;
+        dy = fromY * t;
+        updateCord(dx, dy);
+      },
+    });
+  };
+
+  handle.addEventListener("pointerup", release);
+  handle.addEventListener("pointercancel", release);
+  handle.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setLampState(!isOn);
+    }
+  });
+</script>

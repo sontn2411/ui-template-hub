@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import DemoSettingsPanel from "@/components/DemoSettingsPanel";
 import {
   getTemplateShowcaseItem,
-  getTemplateVariants,
   TEMPLATE_SHOWCASE_ITEMS,
 } from "@/registry/templates";
 
@@ -45,20 +44,14 @@ export default async function TemplateVariantPage({
 
   const { reactCode, htmlCode } = await getTemplateCode(slug, variant);
   const Demo = item.Component;
-  const variants = getTemplateVariants(slug).map((v) => ({
-    label: v.title,
-    href: `/templates/${slug}/${v.variant}`,
-    active: v.variant === variant,
-  }));
 
   return (
-    <div className="w-full font-sans">
+    <div className="flex w-full flex-1 flex-col font-sans">
       <Demo />
       <DemoSettingsPanel
         title={`Login · ${item.title}`}
         reactCode={reactCode}
         htmlCode={htmlCode}
-        variants={variants}
       />
     </div>
   );

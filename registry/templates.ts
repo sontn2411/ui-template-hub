@@ -1,6 +1,5 @@
-import type { ComponentType } from "react";
-import CenteredLoginDemo from "@/showcase/templates/login/centered/demo";
-import SplitLoginDemo from "@/showcase/templates/login/split/demo";
+import { createElement, type ComponentType } from "react";
+import { LampLoginDemo } from "@/showcase/templates/login/lamp/demo";
 
 export interface TemplateVariantItem {
   slug: string;
@@ -8,22 +7,21 @@ export interface TemplateVariantItem {
   title: string;
   description: string;
   Component: ComponentType;
+  Thumbnail?: ComponentType;
+}
+
+function LampThumbnail() {
+  return createElement(LampLoginDemo, { defaultOn: true });
 }
 
 export const TEMPLATE_SHOWCASE_ITEMS: TemplateVariantItem[] = [
   {
     slug: "login",
-    variant: "centered",
-    title: "Centered Card",
-    description: "Clean centered login card with OAuth and password toggle",
-    Component: CenteredLoginDemo,
-  },
-  {
-    slug: "login",
-    variant: "split",
-    title: "Split Screen",
-    description: "Two-column layout with brand panel and workspace sign-in",
-    Component: SplitLoginDemo,
+    variant: "lamp",
+    title: "Lamp",
+    description: "Interactive pull-string lamp room revealing a glass login card",
+    Component: LampLoginDemo,
+    Thumbnail: LampThumbnail,
   },
 ];
 

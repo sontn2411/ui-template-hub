@@ -1,8 +1,30 @@
 import Link from "next/link";
+import LiveThumbnail from "@/components/LiveThumbnail";
 import { TEMPLATE_SHOWCASE_ITEMS } from "@/registry/templates";
 import { UI_SHOWCASE_ITEMS } from "@/registry/ui";
 
 export default function Home() {
+  const cards = [
+    ...UI_SHOWCASE_ITEMS.map((item) => ({
+      key: `ui-${item.slug}`,
+      href: `/components/${item.slug}`,
+      title: item.title,
+      description: item.description,
+      badge: null as string | null,
+      canvasWidth: item.canvasWidth ?? 780,
+      Preview: item.Component,
+    })),
+    ...TEMPLATE_SHOWCASE_ITEMS.map((item) => ({
+      key: `tpl-${item.slug}-${item.variant}`,
+      href: `/templates/${item.slug}/${item.variant}`,
+      title: `Login · ${item.title}`,
+      description: item.description,
+      badge: "Template" as string | null,
+      canvasWidth: 1120,
+      Preview: item.Thumbnail ?? item.Component,
+    })),
+  ];
+
   return (
     <main className="flex flex-1 flex-col items-center px-6 pt-6 pb-8 font-sans sm:pt-8">
       <section className="relative flex w-full max-w-3xl flex-col items-center text-center">
@@ -81,34 +103,33 @@ export default function Home() {
         aria-label="Showcase list"
         className="mt-10 grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
-        {UI_SHOWCASE_ITEMS.map((item) => (
-          <Link
-            key={item.slug}
-            href={`/components/${item.slug}`}
-            className="group flex flex-col justify-between rounded-2xl border border-slate-900/10 bg-white/65 p-4 backdrop-blur-md transition-colors hover:border-violet-500/40 hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:border-white/10 dark:bg-zinc-950/55 dark:hover:border-violet-400/40 dark:hover:bg-zinc-900/75"
+        {cards.map((card) => (
+          <article
+            key={card.key}
+            className="group relative flex flex-col justify-between rounded-2xl border border-slate-900/10 bg-white/65 p-4 backdrop-blur-md transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-violet-500 hover:border-violet-500/40 hover:bg-white/85 dark:border-white/10 dark:bg-zinc-950/55 dark:hover:border-violet-400/40 dark:hover:bg-zinc-900/75"
           >
             <div>
-              <div className="flex h-28 items-start justify-center rounded-xl border border-slate-900/8 bg-slate-50/70 p-3 dark:border-white/10 dark:bg-white/[0.03]">
-                <div className="flex w-full items-center justify-between rounded-lg border border-slate-900/8 bg-white/90 px-2.5 py-1.5 dark:border-white/10 dark:bg-zinc-900/90">
-                  <span className="size-3.5 rounded bg-violet-600" />
-                  <div className="flex gap-2">
-                    <span className="h-1.5 w-6 rounded-full bg-slate-300 dark:bg-zinc-700" />
-                    <span className="h-1.5 w-6 rounded-full bg-slate-300 dark:bg-zinc-700" />
-                    <span className="h-1.5 w-6 rounded-full bg-slate-300 dark:bg-zinc-700" />
-                  </div>
-                  <span className="h-3.5 w-8 rounded bg-slate-900 dark:bg-zinc-100" />
-                </div>
-              </div>
+              <LiveThumbnail canvasWidth={card.canvasWidth}>
+                <card.Preview />
+              </LiveThumbnail>
 
               <h2 className="mt-3.5 text-sm font-semibold text-slate-950 group-hover:text-violet-600 dark:text-zinc-50 dark:group-hover:text-violet-400">
-                {item.title}
+                <Link href={card.href} className="focus:outline-none">
+                  <span className="absolute inset-0" aria-hidden="true" />
+                  {card.title}
+                </Link>
               </h2>
               <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">
-                {item.description}
+                {card.description}
               </p>
             </div>
 
             <div className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-zinc-400">
+              {card.badge && (
+                <span className="rounded-md border border-violet-500/20 bg-violet-500/8 px-2 py-0.5 text-violet-700 dark:text-violet-300">
+                  {card.badge}
+                </span>
+              )}
               <span className="rounded-md border border-slate-900/8 bg-white/70 px-2 py-0.5 dark:border-white/10 dark:bg-white/5">
                 React
               </span>
@@ -116,58 +137,7 @@ export default function Home() {
                 HTML
               </span>
             </div>
-          </Link>
-        ))}
-
-        {TEMPLATE_SHOWCASE_ITEMS.map((item) => (
-          <Link
-            key={`${item.slug}-${item.variant}`}
-            href={`/templates/${item.slug}/${item.variant}`}
-            className="group flex flex-col justify-between rounded-2xl border border-slate-900/10 bg-white/65 p-4 backdrop-blur-md transition-colors hover:border-violet-500/40 hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:border-white/10 dark:bg-zinc-950/55 dark:hover:border-violet-400/40 dark:hover:bg-zinc-900/75"
-          >
-            <div>
-              <div className="flex h-28 items-center justify-center overflow-hidden rounded-xl border border-slate-900/8 bg-slate-50/70 p-3 dark:border-white/10 dark:bg-white/[0.03]">
-                {item.variant === "split" ? (
-                  <div className="grid h-full w-full grid-cols-2 overflow-hidden rounded-lg border border-slate-900/8 dark:border-white/10">
-                    <div className="bg-zinc-900 p-2">
-                      <span className="block size-2.5 rounded bg-violet-500" />
-                    </div>
-                    <div className="flex flex-col justify-center gap-1.5 bg-white px-2.5 dark:bg-zinc-950">
-                      <span className="h-2 w-full rounded bg-slate-200 dark:bg-zinc-800" />
-                      <span className="h-2 w-full rounded bg-slate-200 dark:bg-zinc-800" />
-                      <span className="h-2.5 w-full rounded bg-violet-600" />
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex w-28 flex-col gap-1.5 rounded-lg border border-slate-900/8 bg-white p-2.5 dark:border-white/10 dark:bg-zinc-900">
-                    <span className="mx-auto size-3 rounded bg-violet-600" />
-                    <span className="h-2 w-full rounded bg-slate-200 dark:bg-zinc-800" />
-                    <span className="h-2 w-full rounded bg-slate-200 dark:bg-zinc-800" />
-                    <span className="h-2.5 w-full rounded bg-slate-900 dark:bg-zinc-100" />
-                  </div>
-                )}
-              </div>
-
-              <h2 className="mt-3.5 text-sm font-semibold text-slate-950 group-hover:text-violet-600 dark:text-zinc-50 dark:group-hover:text-violet-400">
-                Login · {item.title}
-              </h2>
-              <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">
-                {item.description}
-              </p>
-            </div>
-
-            <div className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-zinc-400">
-              <span className="rounded-md border border-violet-500/20 bg-violet-500/8 px-2 py-0.5 text-violet-700 dark:text-violet-300">
-                Template
-              </span>
-              <span className="rounded-md border border-slate-900/8 bg-white/70 px-2 py-0.5 dark:border-white/10 dark:bg-white/5">
-                React
-              </span>
-              <span className="rounded-md border border-slate-900/8 bg-white/70 px-2 py-0.5 dark:border-white/10 dark:bg-white/5">
-                HTML
-              </span>
-            </div>
-          </Link>
+          </article>
         ))}
       </section>
     </main>

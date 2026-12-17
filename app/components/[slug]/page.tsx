@@ -34,7 +34,7 @@ export default async function ComponentDetailPage({
   const Demo = item.Component;
 
   return (
-    <div className="min-h-screen w-full font-sans">
+    <div className="flex w-full flex-1 flex-col font-sans">
       <Demo />
       <DemoSettingsPanel
         title={item.title}
