@@ -11,6 +11,7 @@ interface DemoSettingsPanelProps {
   title: string;
   reactCode: string;
   htmlCode: string;
+  onBack?: () => void;
 }
 
 const TOKEN_REGEX =
@@ -54,6 +55,7 @@ export default function DemoSettingsPanel({
   title,
   reactCode,
   htmlCode,
+  onBack,
 }: DemoSettingsPanelProps) {
   const [open, setOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
@@ -81,10 +83,13 @@ export default function DemoSettingsPanel({
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setOpen(false);
+      }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [open]);
 
   async function handleCopy() {
@@ -142,17 +147,32 @@ export default function DemoSettingsPanel({
             <span>{open ? "Close" : "Code"}</span>
           </button>
 
-          <Link
-            href="/"
-            aria-label="Back to showcase list"
-            className="inline-flex items-center gap-2 rounded-l-none rounded-r-lg border border-l-0 border-slate-900/12 bg-white/90 px-3 py-2.5 text-xs font-medium text-slate-900 shadow-lg backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:border-white/15 dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:bg-zinc-900"
-          >
-            <ArrowLeft
-              className="size-4 text-slate-500 dark:text-zinc-400"
-              aria-hidden="true"
-            />
-            <span>Back</span>
-          </Link>
+          {onBack ? (
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Back to showcase list"
+              className="inline-flex items-center gap-2 rounded-l-none rounded-r-lg border border-l-0 border-slate-900/12 bg-white/90 px-3 py-2.5 text-xs font-medium text-slate-900 shadow-lg backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:border-white/15 dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:bg-zinc-900"
+            >
+              <ArrowLeft
+                className="size-4 text-slate-500 dark:text-zinc-400"
+                aria-hidden="true"
+              />
+              <span>Back</span>
+            </button>
+          ) : (
+            <Link
+              href="/"
+              aria-label="Back to showcase list"
+              className="inline-flex items-center gap-2 rounded-l-none rounded-r-lg border border-l-0 border-slate-900/12 bg-white/90 px-3 py-2.5 text-xs font-medium text-slate-900 shadow-lg backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:border-white/15 dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:bg-zinc-900"
+            >
+              <ArrowLeft
+                className="size-4 text-slate-500 dark:text-zinc-400"
+                aria-hidden="true"
+              />
+              <span>Back</span>
+            </Link>
+          )}
         </div>
 
         <aside
@@ -164,12 +184,22 @@ export default function DemoSettingsPanel({
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/8 px-4 py-3 dark:border-white/10">
             <div className="flex items-center gap-2.5">
-              <Link
-                href="/"
-                className="rounded-lg border border-slate-900/10 px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-slate-950 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-zinc-50"
-              >
-                Hub
-              </Link>
+              {onBack ? (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="rounded-lg border border-slate-900/10 px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-slate-950 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+                >
+                  Hub
+                </button>
+              ) : (
+                <Link
+                  href="/"
+                  className="rounded-lg border border-slate-900/10 px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-slate-950 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+                >
+                  Hub
+                </Link>
+              )}
               <span className="text-sm font-semibold text-slate-950 dark:text-zinc-50">
                 {title}
               </span>
